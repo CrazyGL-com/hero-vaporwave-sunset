@@ -1,0 +1,369 @@
+{
+  "name": "Vaporwave Dashboard Sunset",
+  "slug": "vaporwave-sunset",
+  "version": 1,
+  "description": "Your product screenshot floats over a magenta perspective grid floor, with a slatted retro sun glowing on the horizon and a wet-neon reflection underneath. 80s/90s vaporwave SaaS hero.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "screenshot",
+    "vaporwave",
+    "retro",
+    "sunset",
+    "grid",
+    "neon",
+    "synthwave",
+    "80s",
+    "saas",
+    "indie"
+  ],
+  "category": "Retro",
+  "featured": false,
+  "poster": "/images/heroes/vaporwave-sunset.png",
+  "install": {
+    "package": "@crazygl/hero-vaporwave-sunset"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Ship from the future,\nfrom 1986.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A playful retro hero for indie tools and creator apps. Drop your screenshot above the grid.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Neon, but useful.</h2><p>Retro-soaked storytelling for SaaS that doesn't take itself too seriously.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Made for indie launches.</h2><p>Drop your dashboard into the scene, tweak the colours, ship.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Ship from 1986.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Screenshot",
+        "fields": [
+          {
+            "id": "screenshot",
+            "label": "Product screenshot",
+            "type": "media",
+            "default": "https://crazygl.com/samples/screenshot-dashboard-dark.avif",
+            "description": "PNG / JPG / AVIF / WebP. Dark UIs work best — they sit on top of the neon scene without fighting it."
+          },
+          {
+            "id": "screenshotX",
+            "label": "Screenshot X offset",
+            "type": "slider",
+            "default": -2.3,
+            "min": -5,
+            "max": 5,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Push the screenshot left or right. 0 = centered."
+          },
+          {
+            "id": "screenshotY",
+            "label": "Screenshot Y offset",
+            "type": "slider",
+            "default": -0.05,
+            "min": -5,
+            "max": 5,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Slide the screenshot up or down. Default keeps it floating just above the horizon."
+          },
+          {
+            "id": "screenshotZ",
+            "label": "Screenshot Z offset",
+            "type": "slider",
+            "default": 1,
+            "min": -5,
+            "max": 5,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Depth position of the screenshot in world space."
+          },
+          {
+            "id": "screenshotScale",
+            "label": "Screenshot size",
+            "type": "slider",
+            "default": 1.1,
+            "min": 0.5,
+            "max": 1.8,
+            "step": 0.05,
+            "description": "Overall card size. Defaults to roughly two-thirds of the canvas width."
+          },
+          {
+            "id": "screenshotTilt",
+            "label": "Screenshot tilt",
+            "type": "slider",
+            "default": -7,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "°",
+            "description": "Negative tilts the top toward camera; positive tilts it away. Sweet spot 5-15°."
+          },
+          {
+            "id": "screenshotRotationY",
+            "label": "Screenshot Y rotation",
+            "type": "slider",
+            "default": 14,
+            "min": -180,
+            "max": 180,
+            "step": 1,
+            "unit": "°",
+            "description": "Y-axis rotation of the screenshot panel."
+          }
+        ]
+      },
+      {
+        "label": "Grid Floor",
+        "fields": [
+          {
+            "id": "gridColor",
+            "label": "Grid lines",
+            "type": "color",
+            "default": "#ff3df0",
+            "description": "Colour of the glowing perspective grid. Magenta is canon; cyan also reads well."
+          },
+          {
+            "id": "gridBaseColor",
+            "label": "Grid base",
+            "type": "color",
+            "default": "#0a0420",
+            "description": "Deep colour of the floor between the lines. Near-black navy or violet works best."
+          },
+          {
+            "id": "gridDensity",
+            "label": "Grid density",
+            "type": "slider",
+            "default": 8,
+            "min": 2,
+            "max": 24,
+            "step": 0.5,
+            "description": "Number of grid cells across the visible floor near the camera. Sweet spot 6-12."
+          },
+          {
+            "id": "gridSpeed",
+            "label": "Grid speed",
+            "type": "slider",
+            "default": 0.1,
+            "min": 0,
+            "max": 0.6,
+            "step": 0.01,
+            "unit": "world/s",
+            "description": "How fast the floor scrolls toward the camera — gives the 'driving into the sunset' feel. 0 stops it; above ~0.3 reads as too fast."
+          }
+        ]
+      },
+      {
+        "label": "Sun & Sky",
+        "fields": [
+          {
+            "id": "sunColor1",
+            "label": "Sun top",
+            "type": "color",
+            "default": "#ffe45e",
+            "description": "Top of the sun gradient. Warm yellow is canon."
+          },
+          {
+            "id": "sunColor2",
+            "label": "Sun bottom",
+            "type": "color",
+            "default": "#ff2e92",
+            "description": "Bottom of the sun gradient. Hot magenta is canon."
+          },
+          {
+            "id": "sunSize",
+            "label": "Sun size",
+            "type": "slider",
+            "default": 0.25,
+            "min": 0.2,
+            "max": 0.7,
+            "step": 0.01,
+            "description": "Radius of the sun disc as a fraction of canvas height. 0.4 is the iconic 'looming sun' look."
+          },
+          {
+            "id": "sunStripeFreq",
+            "label": "Sun slats",
+            "type": "slider",
+            "default": 11.5,
+            "min": 0,
+            "max": 24,
+            "step": 0.5,
+            "description": "Number of horizontal venetian-blind slats across the sun. 0 disables them."
+          },
+          {
+            "id": "sunX",
+            "label": "Sun X position",
+            "type": "slider",
+            "default": 0.5,
+            "min": -3,
+            "max": 3,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Horizontal position of the sun. 0 = centered above the horizon."
+          },
+          {
+            "id": "sunY",
+            "label": "Sun Y position",
+            "type": "slider",
+            "default": 0.5,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Vertical position of the sun. 0.5 keeps it on the canonical horizon line."
+          },
+          {
+            "id": "sunIntensity",
+            "label": "Sun intensity",
+            "type": "slider",
+            "default": 1,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "Brightness multiplier on the sun disc + halo."
+          },
+          {
+            "id": "skyTop",
+            "label": "Sky top",
+            "type": "color",
+            "default": "#180034",
+            "description": "Top of the sky gradient. Deep purple."
+          },
+          {
+            "id": "skyMiddle",
+            "label": "Sky horizon",
+            "type": "color",
+            "default": "#7a1078",
+            "description": "Sky colour at the horizon. Pink-magenta."
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.58,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Strength of the mouse-driven tilt. The screenshot tilts more than the bg for depth."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the sky gradient (keep the grid + sun) so the hero blends into the surrounding page."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
